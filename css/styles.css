@@ -1,0 +1,325 @@
+/* =====================================================
+   CSS Custom Properties
+   ===================================================== */
+:root {
+  --color-food: #FF6384;
+  --color-transport: #36A2EB;
+  --color-fun: #FFCE56;
+}
+
+/* =====================================================
+   Base Reset
+   ===================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* =====================================================
+   Base Typography
+   ===================================================== */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background-color: #f5f5f5;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  font-weight: 600;
+  color: #111;
+}
+
+p,
+label,
+input,
+select,
+button {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* =====================================================
+   Layout
+   ===================================================== */
+.app-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+.balance-banner {
+  grid-column: 1 / -1;
+  background-color: #1a1a2e;
+  color: #fff;
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+}
+
+.balance-banner h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+#balance-amount {
+  color: #FFCE56;
+}
+
+.chart-panel {
+  grid-column: 1 / -1;
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.chart-panel canvas {
+  max-width: 400px;
+  max-height: 400px;
+  width: 100% !important;
+  height: auto !important;
+}
+
+/* =====================================================
+   Form Panel (task 3.4)
+   ===================================================== */
+.form-panel {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.form-panel h2 {
+  font-size: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-panel label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.25rem;
+  margin-top: 1rem;
+}
+
+.form-panel label:first-of-type {
+  margin-top: 0;
+}
+
+.form-panel input[type="text"],
+.form-panel input[type="number"],
+.form-panel select {
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  color: #1a1a1a;
+  background-color: #fafafa;
+  border: 1px solid #d1d1d1;
+  border-radius: 6px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.form-panel input[type="text"]:focus,
+.form-panel input[type="number"]:focus,
+.form-panel select:focus {
+  outline: none;
+  border-color: #4a90e2;
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+  background-color: #fff;
+}
+
+.form-panel input[type="text"]::placeholder,
+.form-panel input[type="number"]::placeholder {
+  color: #aaa;
+}
+
+/* Re-add a minimal custom arrow for the select after appearance reset */
+.form-panel select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23555' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2rem;
+}
+
+.form-panel button[type="submit"] {
+  display: block;
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 0.625rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background-color: #1a1a2e;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.form-panel button[type="submit"]:hover {
+  background-color: #2e2e50;
+}
+
+.form-panel button[type="submit"]:active {
+  background-color: #0f0f1c;
+}
+
+#form-error {
+  display: none;
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  color: #c0392b;
+  background-color: #fdf0ef;
+  border: 1px solid #e8b4b0;
+  border-radius: 6px;
+}
+
+/* =====================================================
+   List Panel (task 3.5)
+   ===================================================== */
+.list-panel {
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+#empty-state {
+  color: #999;
+  font-size: 0.875rem;
+  font-style: italic;
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+/* =====================================================
+   Transaction List Items (task 3.6)
+   ===================================================== */
+#transaction-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#transaction-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.75rem 0.75rem 1rem;
+  border-radius: 6px;
+  border-left: 4px solid transparent;
+  background-color: #fafafa;
+  margin-bottom: 0.5rem;
+  transition: background-color 0.1s;
+}
+
+#transaction-list li:last-child {
+  margin-bottom: 0;
+}
+
+#transaction-list li:hover {
+  background-color: #f0f0f0;
+}
+
+/* Category color accent: left border driven by data-category attribute */
+#transaction-list li[data-category="food"] {
+  border-left-color: var(--color-food);
+}
+
+#transaction-list li[data-category="transport"] {
+  border-left-color: var(--color-transport);
+}
+
+#transaction-list li[data-category="fun"] {
+  border-left-color: var(--color-fun);
+}
+
+/* Item name: grows to fill available space */
+#transaction-list .tx-name {
+  flex: 1 1 auto;
+  font-weight: 500;
+  color: #1a1a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Amount */
+#transaction-list .tx-amount {
+  flex: 0 0 auto;
+  font-weight: 600;
+  color: #1a1a1a;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Category badge */
+#transaction-list .tx-category {
+  flex: 0 0 auto;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  color: #fff;
+  background-color: #bbb;
+}
+
+#transaction-list li[data-category="food"] .tx-category {
+  background-color: var(--color-food);
+}
+
+#transaction-list li[data-category="transport"] .tx-category {
+  background-color: var(--color-transport);
+  color: #fff;
+}
+
+#transaction-list li[data-category="fun"] .tx-category {
+  background-color: var(--color-fun);
+  color: #1a1a1a;
+}
+
+/* Delete button: pushed to the far right */
+#transaction-list .tx-delete {
+  flex: 0 0 auto;
+  margin-left: auto;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #c0392b;
+  background: transparent;
+  border: 1px solid #e8b4b0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+
+#transaction-list .tx-delete:hover {
+  background-color: #c0392b;
+  color: #fff;
+  border-color: #c0392b;
+}
